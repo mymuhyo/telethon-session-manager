@@ -1,0 +1,5 @@
+# Example sessions for bulk operations
+# One session name per line
+923550014960
+923550016658
+923550157243

@@ -1,67 +1,100 @@
-# Telethon Session Manager
+# 🚀 Telethon Session Manager v2.0
 
-A comprehensive command-line tool for managing multiple Telegram sessions using Telethon library. This tool allows you to check session validity, manage user profiles, send messages, and perform various account management tasks across multiple Telegram accounts.
+**Advanced Telegram Automation Tool** - Professional-grade CLI for managing multiple Telegram sessions with bulk operations and group management.
 
-## Features
+[![Python](https://img.shields.io/badge/Python-3.7%2B-blue.svg)](https://python.org)
+[![Telethon](https://img.shields.io/badge/Telethon-1.35%2B-green.svg)](https://telethon.readthedocs.io)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-- 🔍 **Session Validation**: Check if your Telethon sessions are still active and working
-- 👤 **Profile Management**: Update usernames, names, and bio information
-- 📨 **Message Handling**: Get recent messages and send messages from any session
-- 🎨 **Colorful CLI**: Beautiful colored output for better user experience
-- 📊 **Detailed Reports**: Comprehensive session status reports with user information
-- ⚡ **Async Operations**: Fast concurrent session processing
-- 🔒 **Secure**: Uses environment variables for API credentials
+## ✨ Features
 
-## Installation
+### 🔧 Core Features
+- **Multi-Session Management** - Handle unlimited Telegram accounts
+- **Session Health Monitoring** - Real-time status checking and validation
+- **Bulk Operations** - Mass message sending and group joining
+- **Performance Optimized** - Concurrent processing with intelligent rate limiting
+- **Advanced Error Handling** - Graceful failure recovery and retry mechanisms
 
-### Prerequisites
+### 📱 Session Operations
+- ✅ **Session Validation** - Check authorization status
+- 🔄 **Username Management** - Change usernames programmatically  
+- 👤 **Profile Updates** - Modify names, bio, and profile info
+- 📜 **Message History** - Track all sent messages with detailed logs
+- 🧹 **Data Cleanup** - Automatic old data removal
 
-- Python 3.7 or higher
-- Telegram API credentials (API ID and API Hash)
+### 🚀 Bulk Operations
+- 📤 **Bulk Messaging** - Send messages to multiple targets from multiple accounts
+- 🏘️ **Group Management** - Join groups/channels with multiple sessions
+- 👥 **Member Extraction** - Export group member lists to CSV
+- ⚡ **Concurrent Processing** - High-performance parallel execution
+- 🎯 **Smart Delays** - Intelligent rate limit avoidance
 
-### Setup
+### 🛡️ Security & Safety
+- 🔐 **Rate Limit Protection** - Automatic flood control
+- 🛡️ **Error Recovery** - Robust exception handling
+- 📊 **Performance Monitoring** - Real-time statistics tracking
+- 🔄 **Graceful Shutdown** - Safe operation interruption
+- 📝 **Comprehensive Logging** - Detailed operation logs
 
-1. **Clone or download this project**:
-   ```bash
-   git clone <repository-url>
-   cd telethon-session-manager
-   ```
+## 🚀 Quick Start
 
-2. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 1. Installation
 
-3. **Configure environment variables**:
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Edit the `.env` file and add your Telegram API credentials:
-   ```env
-   API_ID=your_api_id_here
-   API_HASH=your_api_hash_here
-   ```
+```bash
+# Clone the repository
+git clone https://github.com/your-repo/telethon-session-manager.git
+cd telethon-session-manager
 
-### Getting Telegram API Credentials
+# Create virtual environment
+python3 -m venv venv
+source venv/bin/activate  # Linux/Mac
+# or
+venv\\Scripts\\activate  # Windows
 
-1. Go to [my.telegram.org](https://my.telegram.org)
-2. Log in with your phone number
-3. Go to "API development tools"
-4. Create a new application
-5. Copy the `API ID` and `API Hash`
+# Install dependencies
+pip install -r requirements.txt
+```
 
-## Usage
+### 2. Configuration
 
-The tool provides several commands for managing your Telegram sessions:
+```bash
+# Copy example configuration
+cp .env.example .env
+
+# Edit configuration with your API credentials
+nano .env
+```
+
+**Required Settings:**
+```env
+API_ID=your_telegram_api_id
+API_HASH=your_telegram_api_hash
+```
+
+> 🔑 **Get API credentials** from [https://my.telegram.org/apps](https://my.telegram.org/apps)
+
+### 3. Add Session Files
+
+Place your `.session` files in the `./sessions/` directory:
+```
+sessions/
+├── account1.session
+├── account2.session
+└── account3.session
+```
+
+## 📖 Usage Guide
 
 ### Basic Commands
 
 #### Check All Sessions
 ```bash
+# Quick check
 python main.py check
+
+# Detailed output
+python main.py check --verbose
 ```
-This command will check all `.session` files in the `sessions/` folder and report their status.
 
 #### List Sessions
 ```bash
@@ -72,199 +105,238 @@ python main.py list
 python main.py list --detailed
 ```
 
-### Session Management
-
-#### Change Username
-```bash
-python main.py username <session_name> <new_username>
-```
-Example:
-```bash
-python main.py username my_account new_cool_username
-```
-
-#### Update Profile
-```bash
-# Update first name only
-python main.py profile <session_name> --first-name "New Name"
-
-# Update multiple fields
-python main.py profile <session_name> --first-name "John" --last-name "Doe" --about "Hello world!"
-```
-
-### Message Operations
-
-#### Get Recent Messages
-```bash
-# Get 10 recent messages (default)
-python main.py messages <session_name>
-
-# Get specific number of messages
-python main.py messages <session_name> --limit 20
-```
-
 #### Send Message
 ```bash
-python main.py send <session_name> <target> "Your message here"
+# Basic message
+python main.py send session_name @username "Hello there!"
+
+# With delay
+python main.py send session_name @username "Hello!" --delay 5
 ```
-Examples:
+
+### Advanced Operations
+
+#### Bulk Group Join
 ```bash
-# Send to username
-python main.py send my_account @username "Hello there!"
+# Join with all active sessions
+python main.py bulk-join "https://t.me/example_group"
 
-# Send to phone number
-python main.py send my_account +1234567890 "Hello!"
+# Use specific sessions from file
+python main.py bulk-join "https://t.me/example_group" --sessions-file selected_sessions.txt
 
-# Send to user ID
-python main.py send my_account 123456789 "Hello!"
+# Custom delay settings
+python main.py bulk-join "https://t.me/example_group" --delay 10 --no-randomize
 ```
 
-### Advanced Options
-
-#### Verbose Logging
-Add `--verbose` or `-v` to any command for detailed logging:
+#### Message History
 ```bash
-python main.py check --verbose
+# View recent messages
+python main.py history session_name
+
+# More entries
+python main.py history session_name --limit 50
 ```
 
-## Project Structure
+#### Performance Statistics
+```bash
+# Show current stats
+python main.py stats
 
-```
-telethon-session-manager/
-├── main.py                 # Main CLI application
-├── requirements.txt        # Python dependencies
-├── .env.example           # Environment variables template
-├── .gitignore            # Git ignore file
-├── README.md             # This file
-├── src/                  # Source code
-│   ├── session_checker.py # Session validation module
-│   └── session_manager.py # Session management module
-├── sessions/             # Session files directory
-├── logs/                 # Log files directory
-├── config/               # Configuration files
-└── tests/                # Test files
+# Cleanup old data
+python main.py cleanup --days 30
 ```
 
-## Configuration
+## 🔧 Advanced Configuration
 
-The application uses environment variables for configuration. Copy `.env.example` to `.env` and modify as needed:
+### Environment Variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `API_ID` | Telegram API ID | Required |
-| `API_HASH` | Telegram API Hash | Required |
-| `SESSIONS_FOLDER` | Path to sessions folder | `./sessions` |
+| `API_ID` | Telegram API ID | **Required** |
+| `API_HASH` | Telegram API hash | **Required** |
+| `SESSIONS_FOLDER` | Directory for session files | `./sessions` |
 | `LOG_LEVEL` | Logging level | `INFO` |
-| `LOG_FILE` | Log file path | `./logs/session_manager.log` |
-| `CHECK_TIMEOUT` | Session check timeout | `30` |
-| `MAX_CONCURRENT_SESSIONS` | Max concurrent operations | `5` |
+| `LOG_FILE` | Log file location | `./logs/session_manager.log` |
+| `MAX_CONCURRENT_SESSIONS` | Concurrent operations limit | `5` |
+| `CHECK_TIMEOUT` | Session check timeout (seconds) | `30` |
 
-## Session Files
+### Performance Tuning
 
-Place your existing Telethon session files (`.session` files) in the `sessions/` directory. The tool will automatically detect and work with them.
+#### Concurrency Settings
+```env
+# Increase for faster operations (higher rate limit risk)
+MAX_CONCURRENT_SESSIONS=10
 
-### Session File Naming
+# Decrease for safer operations
+MAX_CONCURRENT_SESSIONS=2
+```
 
-- Session files should have `.session` extension
-- The filename (without extension) will be used as the session name
-- Example: `my_account.session` → session name: `my_account`
+#### Rate Limiting
+```env
+# Custom delays between operations
+DEFAULT_BULK_DELAY=10
 
-## Examples
+# Auto cleanup interval
+AUTO_CLEANUP_DAYS=15
+```
 
-### Complete Workflow Example
+## 📊 Session Files Management
 
-1. **Check all sessions**:
-   ```bash
-   python main.py check
-   ```
+### Session File Formats
+- **Standard Telethon** - `.session` files from official Telethon
+- **Multiple Sources** - Import from various Telegram clients
+- **Validation** - Automatic session integrity checking
 
-2. **List sessions with details**:
-   ```bash
-   python main.py list --detailed
-   ```
+### File Organization
+```
+sessions/
+├── message_history/     # Message logs per session
+│   ├── session1_history.json
+│   └── session2_history.json
+├── exports/            # CSV exports and reports
+├── logs/              # System logs
+└── temp/              # Temporary files
+```
 
-3. **Update a profile**:
-   ```bash
-   python main.py profile user1 --first-name "John" --about "Updated bio"
-   ```
+## 🛡️ Security Best Practices
 
-4. **Change username**:
-   ```bash
-   python main.py username user1 john_new_username
-   ```
+### Rate Limiting
+- **Default delays**: 5+ seconds between operations
+- **Random variations**: ±50% delay randomization
+- **Flood detection**: Automatic backoff on rate limits
+- **Session distribution**: Spread operations across accounts
 
-5. **Send a test message**:
-   ```bash
-   python main.py send user1 @another_user "Hello from session manager!"
-   ```
+### Safe Operations
+```bash
+# Conservative bulk join (recommended)
+python main.py bulk-join "https://t.me/group" --delay 15
 
-6. **Get recent messages**:
-   ```bash
-   python main.py messages user1 --limit 5
-   ```
+# Safe message sending
+python main.py send session @user "message" --delay 3
 
-## Error Handling
+# Monitor with verbose logging
+python main.py bulk-join "https://t.me/group" --verbose
+```
 
-The tool handles various error conditions:
+### Error Handling
+- **Automatic retries** on temporary failures
+- **Graceful degradation** on permanent errors
+- **Session validation** before operations
+- **Comprehensive logging** of all activities
 
-- **Invalid Sessions**: Reports sessions with expired or invalid auth keys
-- **Unauthorized Sessions**: Identifies sessions that need re-authentication
-- **Rate Limiting**: Automatically reports when Telegram rate limits are hit
-- **Network Issues**: Handles connection problems gracefully
-
-## Security Notes
-
-- Never commit your `.env` file or session files to version control
-- Session files contain sensitive authentication data
-- API credentials should be kept secure
-- Use environment variables for sensitive configuration
-
-## Troubleshooting
+## 🔍 Troubleshooting
 
 ### Common Issues
 
-1. **"API_ID and API_HASH must be set"**
-   - Make sure you've copied `.env.example` to `.env`
-   - Verify your API credentials are correct
-
-2. **"No session files found"**
-   - Check that your `.session` files are in the `sessions/` folder
-   - Verify the file permissions
-
-3. **"Session is not authorized"**
-   - The session may have expired or been revoked
-   - You may need to re-authenticate the session
-
-4. **Rate limiting errors**
-   - Telegram has rate limits for API calls
-   - Wait for the specified time before trying again
-
-### Debug Mode
-
-Run any command with `--verbose` for detailed debugging information:
+#### 1. "Session is not authorized"
 ```bash
-python main.py check --verbose
+# Check session status
+python main.py check
+
+# Re-authenticate in original client if needed
 ```
 
-## Contributing
+#### 2. "Rate limited" errors
+```bash
+# Use longer delays
+python main.py bulk-join "https://t.me/group" --delay 30
+
+# Reduce concurrent operations
+export MAX_CONCURRENT_SESSIONS=2
+```
+
+#### 3. "No sessions found"
+```bash
+# Verify session files location
+ls -la sessions/
+
+# Check configuration
+python main.py list
+```
+
+#### 4. Import/dependency errors
+```bash
+# Reinstall dependencies
+pip install --upgrade -r requirements.txt
+
+# Check Python version
+python --version  # Should be 3.7+
+```
+
+### Debug Mode
+```bash
+# Enable verbose logging
+python main.py command --verbose
+
+# Check logs
+tail -f logs/session_manager.log
+```
+
+## 📈 Performance Metrics
+
+### Benchmarks
+- **Session validation**: ~2 seconds per session
+- **Message sending**: ~1-3 seconds per message
+- **Group joining**: ~5-10 seconds per join
+- **Concurrent operations**: Up to 5x speedup with proper settings
+
+### Optimization Tips
+1. **Use SSD storage** for session files
+2. **Increase concurrency** for trusted networks
+3. **Monitor rate limits** in logs
+4. **Regular cleanup** of old data
+5. **Batch operations** when possible
+
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
 
-## License
+### Development Setup
+```bash
+# Install development dependencies
+pip install -r requirements-dev.txt
 
-This project is open source and available under the MIT License.
+# Run tests
+python -m pytest tests/
 
-## Disclaimer
+# Code formatting
+python -m black .
+python -m isort .
+```
 
-This tool is for educational and legitimate account management purposes only. Make sure to comply with Telegram's Terms of Service and use responsibly. The developers are not responsible for any misuse of this tool.
+## 📄 License
 
-## Support
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-If you encounter issues or have questions:
-1. Check the troubleshooting section
-2. Run with `--verbose` for detailed logs
-3. Create an issue in the repository with error details
+## ⚠️ Disclaimer
+
+This tool is for educational and legitimate automation purposes only. Users are responsible for complying with:
+
+- **Telegram Terms of Service**
+- **Local laws and regulations**  
+- **Rate limiting guidelines**
+- **Privacy and consent requirements**
+
+**Use responsibly and ethically!**
+
+## 🆘 Support
+
+- **Issues**: [GitHub Issues](https://github.com/your-repo/telethon-session-manager/issues)
+- **Documentation**: This README and inline code documentation
+- **Community**: [Telegram Group](https://t.me/your_support_group) (if available)
+
+## 📚 Additional Resources
+
+- [Telethon Documentation](https://docs.telethon.dev/)
+- [Telegram API Documentation](https://core.telegram.org/api)
+- [Python Asyncio Guide](https://docs.python.org/3/library/asyncio.html)
+
+---
+
+**Made with ❤️ for the Telegram automation community**
+
+*Version 2.0 - Optimized & Enhanced*

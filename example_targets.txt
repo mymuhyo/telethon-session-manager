@@ -1,0 +1,6 @@
+# Example targets file
+# One target per line - can be username, phone number, or user ID
+@example_user1
+@example_user2
++998901234567
+123456789
